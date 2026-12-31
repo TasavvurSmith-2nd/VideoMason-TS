@@ -138,6 +138,73 @@ These are research candidates, not approved dependencies or claims of integratio
 
 No candidate is mandatory. Prefer the smallest set of components that passes our own tests. Do not copy code without reviewing its exact license and dependency obligations. Research notes must distinguish source-code licenses from model-weight and dataset terms.
 
+## External repository research — 21-repository review
+
+The following repositories were reviewed as potential sources of algorithms, implementation patterns, production workflows, and visual references. **A research mention is not an integration, dependency approval, or endorsement.** Before adopting anything, inspect the exact source, current maintenance state, runtime/dependency requirements, license, model weights, datasets, and attribution obligations; then build a small proof against VideoMason-TS acceptance tests.
+
+### Strong candidates for focused technical study
+
+| Repository | Potential contribution | Boundary / caution |
+|---|---|---|
+| [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) | Procedural gait, walk/run motion, springs, pendulums, wind, and secondary motion. | Useful motion techniques; not automatic character segmentation or full rig generation. |
+| [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | Art-style system, animation grammars, parameterized clips, and code-generated visual storytelling. | Study as a style/grammar reference; validate its implementation and licensing independently. |
+| [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) | Procedural illustration, deterministic creative coding, 2D/3D animation, and motion graphics. | Useful for reproducible procedural visuals; not a substitute for semantic character preparation. |
+| [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | Frame-based composition, sequencing, timeline control, audio/video synchronization, and rendering. | Evaluate as a rendering/composition option. Review its current license and commercial-use requirements before adoption. |
+| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | TypeScript animation timelines, generator-driven motion, vector graphics, preview, and voice-over synchronization. | Candidate for timeline/vector animation patterns; compare runtime and rendering trade-offs. |
+| [juliangarnier/anime](https://github.com/juliangarnier/anime) | Keyframes, easing, SVG/object animation, stagger, callbacks, and timelines. | A motion interpolation tool, not a character segmentation or skeletal-rigging solution. |
+| [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | Cinematic direction and motion-design workflow, artwork animation, music editing, and export QA. | Treat as workflow/skill reference; verify tool assumptions and licensing. |
+| [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Film-style prompt references and code-generated film examples. | Style inspiration/reference; not a core animation runtime. |
+| [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | Motion-design style examples with prompts and source projects. | Reusable visual-design references only after checking each asset/source license. |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | Composition, layout, visual asset, infographic, and design-system guidance. | Supports scene composition and art direction, not character rigging. |
+| [OpenMontage-desktop/OpenMontage](https://github.com/OpenMontage-desktop/OpenMontage) | Agentic production orchestration, scene workflows, animation skills, editing, and QA patterns. | Study modular workflow and QA practices; do not import its entire stack by default. |
+| [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | Modular agent-native video pipeline, deterministic HTML rendering, and editable scenes. | One of multiple projects named ReelForge; confirm this is the intended repository before deeper adoption. |
+| [fahmid-juboraj/reelforge](https://github.com/fahmid-juboraj/reelforge) | GPU motion graphics, shaders, kinetic typography, and beat-synchronized visuals. | Separate ReelForge project; assess independently from the repository above. |
+| [danielgatis/rembg](https://github.com/danielgatis/rembg) | Foreground extraction, alpha mattes, and transparent-image preparation. | Background removal is not semantic body-part segmentation. |
+| [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | Procedural sound effects and foley variations for impacts, footsteps, and environmental events. | Audio subsystem candidate; distinguish it from similarly named voice-activity-detection projects. |
+
+### Specialized, lower-priority, or unresolved entries
+
+| User-provided name | Identified repository / status | Assessment |
+|---|---|---|
+| Tegaki | [gkurt/tegaki](https://github.com/gkurt/tegaki) | Handwriting/stroke animation; potentially useful for animated handwritten titles, not character animation. |
+| Design-engineering | [AgentsORG/design-engineering](https://github.com/AgentsORG/design-engineering) | UI/design engineering skills and evaluation; low priority for the animation engine itself. |
+| Shotcraft | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Shot recipes and Remotion-oriented video creation skill; potentially useful for shot planning, not the character rig core. |
+| Plugins | Exact repository not uniquely identified from the name alone. | Do not select or integrate until the exact URL is supplied. |
+| Motions | Exact repository not uniquely identified from the name alone. | Do not select or integrate until the exact URL is supplied. |
+| Motion-repo | Exact repository not uniquely identified from the name alone. | Do not select or integrate until the exact URL is supplied. |
+| Personalive | Exact repository not uniquely identified from the name alone. | Do not select or integrate until the exact URL is supplied. |
+
+### Capability extraction map
+
+The review suggests the following **VideoMason-owned components to design and test**, rather than cloning whole repositories:
+
+1. Procedural gait solver — informed by Line Art Animation.
+2. Spring and secondary-motion system — informed by Line Art Animation.
+3. Art-style engine and animation-grammar engine — informed by Huashu Art Motion.
+4. Procedural illustration engine — informed by Anidoodle.
+5. Character motion timeline — informed by Motion Canvas.
+6. Keyframe and easing engine — informed by Anime.js.
+7. Frame-based renderer and scene compositor — informed by Remotion and ReelForge.
+8. Cinematic direction and shot-planning workflow — informed by Cinetic Studio and Shotcraft.
+9. Film-style and motion-graphics preset libraries — informed by Lemo Opuscar and MG Styles 15.
+10. Visual composition rules — informed by Huashu Design.
+11. Production orchestrator and animation QA workflow — informed by OpenMontage and ReelForge.
+12. Background/alpha extraction adapter — informed by rembg.
+13. Procedural foley/SFX subsystem — informed by Earshot.
+
+These are candidate capabilities, not completed features. They must use stable internal interfaces so that a reference project can be replaced without rewriting the engine.
+
+### Critical technical gap confirmed by the review
+
+The reviewed list does **not** provide a complete, proven solution for turning an arbitrary single character image into animation-ready semantic layers. The most difficult unresolved chain remains:
+
+- semantic separation of head, torso, upper/lower limbs, hands, feet, hair, clothing, and accessories;
+- reconstruction of body regions hidden behind other parts;
+- reliable neutral-pose and joint/pivot estimation;
+- automatic rig creation, skinning, and deformation validation.
+
+SAM2-style region masks and rembg-style foreground extraction are useful building blocks, but neither alone solves semantic limb separation and hidden-part reconstruction. This gap remains a first-class Phase 1/Phase 2 requirement and must not be hidden behind camera motion or image-to-video claims.
+
 ## Delivery roadmap
 
 ### Phase 0 — Requirements and technical design
