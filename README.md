@@ -166,7 +166,7 @@ The following repositories were reviewed as potential sources of algorithms, imp
 
 | User-provided name | Identified repository / status | Assessment |
 |---|---|---|
-| Tegaki | [gkurt/tegaki](https://github.com/gkurt/tegaki) | Handwriting/stroke animation; potentially useful for animated handwritten titles, not character animation. |
+| Tegaki | [gkurt/tegaki](https://github.com/gkurt/tegaki) | Stroke-by-stroke handwriting animation. Useful not only for handwritten titles but also for scenes where a character writes on paper, a board, a wall, or another surface: reveal strokes in writing order and synchronize them with the hand/pen action. Requires a separate character-hand rig, pen grip, contact tracking, and surface alignment; Tegaki handles the writing strokes, not the character's arm animation. |
 | Design-engineering | [AgentsORG/design-engineering](https://github.com/AgentsORG/design-engineering) | UI/design engineering skills and evaluation; low priority for the animation engine itself. |
 | Shotcraft | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Shot recipes and Remotion-oriented video creation skill; potentially useful for shot planning, not the character rig core. |
 | Plugins | Exact repository not uniquely identified from the name alone. | Do not select or integrate until the exact URL is supplied. |
@@ -189,8 +189,9 @@ The review suggests the following **VideoMason-owned components to design and te
 9. Film-style and motion-graphics preset libraries — informed by Lemo Opuscar and MG Styles 15.
 10. Visual composition rules — informed by Huashu Design.
 11. Production orchestrator and animation QA workflow — informed by OpenMontage and ReelForge.
-12. Background/alpha extraction adapter — informed by rembg.
-13. Procedural foley/SFX subsystem — informed by Earshot.
+12. Handwriting/stroke animation adapter — informed by Tegaki, synchronized with pen/hand motion and the target writing surface.
+13. Background/alpha extraction adapter — informed by rembg.
+14. Procedural foley/SFX subsystem — informed by Earshot.
 
 These are candidate capabilities, not completed features. They must use stable internal interfaces so that a reference project can be replaced without rewriting the engine.
 
