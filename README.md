@@ -160,7 +160,7 @@ The following repositories were reviewed as potential sources of algorithms, imp
 | [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | Modular agent-native video pipeline, deterministic HTML rendering, and editable scenes. | One of multiple projects named ReelForge; confirm this is the intended repository before deeper adoption. |
 | [fahmid-juboraj/reelforge](https://github.com/fahmid-juboraj/reelforge) | GPU motion graphics, shaders, kinetic typography, and beat-synchronized visuals. | Separate ReelForge project; assess independently from the repository above. |
 | [danielgatis/rembg](https://github.com/danielgatis/rembg) | Foreground extraction, alpha mattes, and transparent-image preparation. | Background removal is not semantic body-part segmentation. |
-| [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | Procedural sound effects and foley variations for impacts, footsteps, and environmental events. | Audio subsystem candidate; distinguish it from similarly named voice-activity-detection projects. |
+| HyperAutomation shared sound-design contract | Director-approved SFX event IDs and scene-time markers supplied to SfxMason-TS. | VideoMason emits action/physics evidence only; SFX generation and Earshot research ownership sit outside VideoMason. |
 
 ### Specialized, lower-priority, or unresolved entries
 
@@ -191,7 +191,7 @@ The review suggests the following **VideoMason-owned components to design and te
 11. Production orchestrator and animation QA workflow — informed by OpenMontage and ReelForge.
 12. Handwriting/stroke animation adapter — informed by Tegaki, synchronized with pen/hand motion and the target writing surface.
 13. Background/alpha extraction adapter — informed by rembg.
-14. Procedural foley/SFX subsystem — informed by Earshot.
+14. Action/physics-to-sound event markers — provide validated scene-time evidence to the HyperAutomation Director; SfxMason-TS owns Foley and SFX production.
 
 These are candidate capabilities, not completed features. They must use stable internal interfaces so that a reference project can be replaced without rewriting the engine.
 
@@ -383,3 +383,18 @@ A character stands on a sidewalk while a car travels left-to-right with headligh
 - [ ] Record selected dependencies and versioned integration details in both repositories.
 
 **Status:** architecture plan only. No new physics or lighting engine is claimed implemented or dependency-approved by this documentation.
+
+
+## SFX event handoff — HyperAutomation shared capability
+
+VideoMason-TS does not own a procedural Foley or SFX subsystem. The shared [Earshot](https://github.com/Leonxlnx/earshot) research candidate is tracked by HyperAutomation-TS because both animation events and SfxMason-TS may benefit from its procedural sound-design ideas. It must not be duplicated or integrated as a VideoMason runtime dependency.
+
+### VideoMason responsibilities
+
+- Emit stable, scene-local action/physics markers when supported by authored animation or simulation evidence (for example foot contact, landing, prop collision, door movement, or water interaction).
+- Include the event ID, actor/prop IDs, scene timestamp, duration or contact window, and relevant surface/material or impact metadata.
+- Keep markers deterministic and aligned to the same time base as character motion, props, camera, lighting, and compositing.
+- Distinguish observed/validated events from inferred suggestions. Do not generate, source, or automatically approve sound.
+- Return event evidence to the HyperAutomation Director. The Director decides whether an SFX event is approved and routes it to SfxMason-TS.
+
+**Boundary:** VideoMason supplies animation and physics evidence; HyperAutomation owns the shared event contract and approval; SfxMason owns SFX generation/sourcing and audio QC. AudioMason owns final mixing. This keeps Earshot research and sound production in one shared audio domain instead of duplicating it across engines.
