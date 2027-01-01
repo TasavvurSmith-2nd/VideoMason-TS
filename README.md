@@ -1,8 +1,29 @@
+## Authoritative responsibility boundary
+
+- **PhotoMason-TS creates the still artwork:** character designs, character sheets, backgrounds, props and other static visual assets. VideoMason does not own original character-image generation.
+- **RasterMason-TS animates character artwork:** frame-by-frame/key-pose/in-between preparation and frame-level character quality review. VideoMason consumes its ordered transparent frames and timing manifest; it does not duplicate the character-animation engine.
+- **HyperAutomation-TS owns the Director:** story intake, story/scene order, approvals, shared scene/timeline contracts and cross-engine orchestration. VideoMason consumes the approved plan and must not implement a competing story Director.
+- **VideoMason-TS owns complete video assembly:** scene composition, placing character frames over backgrounds, props and effects, camera/timeline execution, transitions, audio-video muxing, final encoding, mastering and technical media QC.
+
+## FFmpeg / FFprobe ownership
+
+**FFmpeg and FFprobe belong exclusively to VideoMason-TS** for media rendering, caption/subtitle burn-in, compositing, transcoding, audio-video muxing, final encoding, probing and technical QC. HyperAutomation-TS must not install or invoke its own FFmpeg pipeline. It supplies manifests and requirements, then consumes VideoMason's output MP4 and QC report.
+
+The current HyperAutomation-TS implementation still contains a legacy HyperFrames render, FFmpeg caption-burn/final-edit scripts and FFprobe QC. These must be migrated into this repository and exposed through a versioned, reproducible VideoMason interface. The main-repo legacy implementation must remain until the replacement is implemented, tested, and verified end-to-end; do not claim the migration complete merely because README ownership has changed.
+
+## Input and output contract
+
+**Inputs:** approved scene/timeline manifest from HyperAutomation-TS; background/character/prop still assets from PhotoMason-TS; ordered transparent character frames and frame timing/action metadata from RasterMason-TS; synchronized audio tracks from AudioMason-TS, SfxMason-TS and BgmMason-TS.
+
+**Outputs:** final playable MP4, technical QC report (codec, dimensions, frame rate, duration, audio streams, file integrity), and any required intermediate render diagnostics. VideoMason does not invent character identity or replace the source animation frames.
+
+---
+
 # VideoMason-TS
 
-**A modular, reference-driven character animation and video generation engine.**
+**The final video assembly, editing, compositing and media-rendering engine in the TasavvurSmith pipeline.**
 
-VideoMason-TS is planned as an independent engine that turns a character reference image, scene description, and action plan into coherent animated scenes and a rendered video. The project will build original, replaceable components informed by open-source research rather than becoming a thin wrapper around one existing repository.
+VideoMason-TS receives static visual assets from PhotoMason-TS and ordered character-animation frames from RasterMason-TS. It assembles complete scenes and finished videos using Director-approved manifests from HyperAutomation-TS. It builds original, replaceable editing/compositing/rendering components informed by open-source research rather than becoming a thin wrapper around one existing repository.
 
 > **Current status:** Planning / architecture definition. No animation capability is considered implemented until it is present in this repository and passes a reproducible test.
 
