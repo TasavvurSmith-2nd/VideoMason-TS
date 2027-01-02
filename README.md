@@ -271,7 +271,7 @@ The reviewed list does **not** provide a complete, proven solution for turning a
 - reliable neutral-pose and joint/pivot estimation;
 - automatic rig creation, skinning, and deformation validation.
 
-SAM2-style region masks and rembg-style foreground extraction are useful building blocks, but neither alone solves semantic limb separation and hidden-part reconstruction. This gap remains a first-class Phase 1/Phase 2 requirement and must not be hidden behind camera motion or image-to-video claims.
+SAM2-style region masks and rembg-style foreground extraction are useful building blocks, but neither alone solves semantic limb separation and hidden-part reconstruction. This gap remains a first-class requirement in the future motion-based project's character-preparation and rigging phases; it must not be hidden behind camera motion or image-to-video claims.
 
 ## Motion-based future-project delivery roadmap
 
