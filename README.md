@@ -21,13 +21,59 @@ The current HyperAutomation-TS implementation still contains a legacy HyperFrame
 
 # VideoMason-TS
 
+
+## VideoMason delivery scope — two-part plan
+
+VideoMason-TS is divided into two clearly separated workstreams. **Only the image-based video workstream is Phase 1.** Motion-based character animation is a future project and must not be treated as part of the current Phase 1 commitment.
+
+### 1. Image-based video — Phase 1
+
+Phase 1 focuses on assembling finished videos from supplied still images and other already-prepared assets. It does not require VideoMason to create or rig character motion.
+
+Planned Phase 1 capabilities:
+
+- Accept approved story/scene manifests and supplied still images from PhotoMason-TS or the creator.
+- Preserve explicit story image paths and narrative order; never shuffle or silently reorder supplied images.
+- Arrange backgrounds, characters, props, overlays and other visual assets into complete scenes.
+- Apply scene-aware camera movement to still-image compositions: pan, zoom, push-in, pull-out and static holds, with crop-safe framing.
+- Control scene duration, shot timing, transitions and the shared video timeline from approved manifests.
+- Support 9:16 and 16:9 aspect ratios, safe areas and configurable output dimensions.
+- Add captions/subtitles when requested, with controlled placement and burn-in.
+- Synchronize supplied narration, dialogue, BGM and SFX tracks to the scene timeline; audio generation remains owned by the specialist audio engines.
+- Use the VideoMason-owned FFmpeg/FFprobe layer for compositing, caption burn-in, audio-video muxing, transcoding, final MP4 encoding, probing and technical QC.
+- Produce a playable final MP4, render metadata, diagnostics and a technical QC report.
+- Validate image ordering, missing assets, framing/cropping, timing, stream integrity, audio/video synchronization and output-file integrity.
+
+**Phase 1 boundary:** movement of a complete still image or scene through camera transforms is image-based video. It is not character animation. A flattened character image must not be represented as walking, gesturing or performing articulated actions.
+
+### 2. Motion-based video — Future project
+
+Motion-based video is a separate future project. It covers actual character movement and the advanced animation systems required to make characters perform actions rather than merely move as a complete image.
+
+The future project includes:
+
+- Character and object understanding, semantic body-part segmentation and image preparation.
+- Occlusion analysis and reconstruction of hidden body regions.
+- Automatic 2D skeleton generation, rigging, skinning, deformation and joint constraints.
+- Character actions such as walking, running, turning, reaching, grasping, lifting, swinging, falling, sitting, standing and gesturing.
+- Facial expressions, gaze, blinking, head movement and full-body emotional posture.
+- Keyframe, motion-curve, timing, easing, anticipation, follow-through and action-transition systems.
+- Character/prop attachment, release, object interaction, physics, collision and environment response.
+- Dynamic lighting, shadows, material response and scene-aware visual effects.
+- Motion continuity, character identity preservation and Director-timeline integration.
+- Motion-specific diagnostics and visual acceptance proofs.
+
+All existing character-animation vision, rigging and motion architecture, research references, motion capability extraction, character-preparation/rigging/motion roadmap, physics and lighting plans, and motion-specific acceptance criteria are retained below as future-project design material. They are not Phase 1 deliverables.
+
+---
+
 **The final video assembly, editing, compositing and media-rendering engine in the TasavvurSmith pipeline.**
 
 VideoMason-TS receives static visual assets from PhotoMason-TS and ordered character-animation frames from RasterMason-TS. It assembles complete scenes and finished videos using Director-approved manifests from HyperAutomation-TS. It builds original, replaceable editing/compositing/rendering components informed by open-source research rather than becoming a thin wrapper around one existing repository.
 
 > **Current status:** Planning / architecture definition. No animation capability is considered implemented until it is present in this repository and passes a reproducible test.
 
-## Vision
+## Future project: Motion-based video — vision
 
 Given a reference image and a sequence of story actions, VideoMason-TS should be able to:
 
@@ -39,7 +85,7 @@ Given a reference image and a sequence of story actions, VideoMason-TS should be
 6. preserve character identity and visual continuity across shots; and
 7. render and validate a final video.
 
-The first implementation target is **2D, reference-image-driven character animation**. A hybrid approach may use deterministic rig-based animation for controllable actions and AI image/video generation for tasks that benefit from learned visual synthesis. A future 3D path is a separate extension, not a prerequisite for the first milestone.
+For the future motion-based project, the initial technical target is **2D, reference-image-driven character animation**. A hybrid approach may use deterministic rig-based animation for controllable actions and AI image/video generation for tasks that benefit from learned visual synthesis. A future 3D path is a separate extension, not a prerequisite for the first milestone.
 
 ## Product principles
 
@@ -227,16 +273,16 @@ The reviewed list does **not** provide a complete, proven solution for turning a
 
 SAM2-style region masks and rembg-style foreground extraction are useful building blocks, but neither alone solves semantic limb separation and hidden-part reconstruction. This gap remains a first-class Phase 1/Phase 2 requirement and must not be hidden behind camera motion or image-to-video claims.
 
-## Delivery roadmap
+## Motion-based future-project delivery roadmap
 
-### Phase 0 — Requirements and technical design
+### Future motion phase 0 — Requirements and technical design
 - [ ] Freeze the first target: 2D reference-image-driven animation.
 - [ ] Define supported input formats and the scene/action schema.
 - [ ] Define interfaces between preparation, rigging, motion, interaction, timeline, and renderer.
 - [ ] Establish a license/model audit template.
 - [ ] Define measurable proof scenes and quality gates.
 
-### Phase 1 — Character preparation
+### Future motion phase 1 — Character preparation
 - [ ] Build character/prop detection.
 - [ ] Produce semantic body-part masks from a single reference image.
 - [ ] Reconstruct occluded regions needed for movement.
@@ -244,34 +290,34 @@ SAM2-style region masks and rembg-style foreground extraction are useful buildin
 - [ ] Export a layered character package.
 - [ ] Validate on multiple character designs and poses.
 
-### Phase 2 — Automatic 2D rigging
+### Future motion phase 2 — Automatic 2D rigging
 - [ ] Generate a skeleton and joint pivots from prepared layers and landmarks.
 - [ ] Bind layers/mesh to the skeleton.
 - [ ] Implement FK, IK, joint limits, and deformation.
 - [ ] Add a correction path for low-confidence automatic rigs.
 - [ ] Export and reload a reusable character rig.
 
-### Phase 3 — Actual character motion
+### Future motion phase 3 — Actual character motion
 - [ ] Implement idle, walk, turn, reach, grasp, lift, swing, release, fall, sit, and stand.
 - [ ] Implement transitions, timing curves, anticipation, and follow-through.
 - [ ] Add facial and body expressions.
 - [ ] Retarget selected motions to a second character.
 - [ ] Produce a 5–10 second proof in which the character itself visibly performs multiple actions.
 
-### Phase 4 — Props, physics, and environment
+### Future motion phase 4 — Props, physics, and environment
 - [ ] Implement hand/prop attachment and release.
 - [ ] Add gravity, collision, and selected joint constraints.
 - [ ] Synchronize character motion with prop motion.
 - [ ] Add simple environment reactions.
 - [ ] Validate interactions under different timings and poses.
 
-### Phase 5 — Director timeline and continuity
+### Future motion phase 5 — Director timeline and continuity
 - [ ] Convert story beats into structured action tracks.
 - [ ] Coordinate characters, props, environment, camera, and transitions.
 - [ ] Validate shot-to-shot character and scene continuity.
 - [ ] Add optional audio event synchronization.
 
-### Phase 6 — Rendering and production validation
+### Future motion phase 6 — Rendering and production validation
 - [ ] Render deterministic previews and final MP4 files.
 - [ ] Add visual and audio QC.
 - [ ] Run an end-to-end reference-image-to-MP4 test.
@@ -291,7 +337,7 @@ The project must not be called a working character animation engine until all ap
 
 The initial showcase should use a simple original test scene, followed by a story-driven scene such as a woodcutter handling and dropping an axe. Test scenes should not include subtitles unless explicitly requested.
 
-## Non-goals for the first milestone
+## Non-goals for Phase 1 — Image-based video
 
 - Building a general-purpose video editor or dashboard.
 - Replacing the main story-orchestration project.
